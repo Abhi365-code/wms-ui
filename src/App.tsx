@@ -1,11 +1,7 @@
-import { HashRouter, NavLink, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './AuthContext'
 import Login from './pages/Login'
-
-function Home() {
-  const { user } = useAuth()
-  return <p>Signed in as <strong>{user?.username}</strong> ({user?.role})</p>
-}
+import MapPage from './pages/MapPage'
 
 function Shell() {
   const { user, loading, logout } = useAuth()
@@ -26,7 +22,8 @@ function Shell() {
       </header>
       <main className="page">
         <Routes>
-          <Route path="*" element={<Home />} />
+          <Route path="/" element={<MapPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
     </>
